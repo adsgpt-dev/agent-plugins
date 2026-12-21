@@ -2,8 +2,9 @@
 # Builds the ZIP that OpenAI's plugin portal takes for a plugin of this marketplace: the plugin's
 # folder as a committed ref has it (not the working tree), with only what OpenAI reads — the Codex
 # manifest, the MCP server, the skills, the logo, the README, the privacy policy and the license.
-# The logo is the plugin's Claude icon, added here as assets/logo.png with the Codex manifest's
-# composerIcon and logo: the Claude directory refuses a plugin whose other files point to its icon.
+# The Codex manifest leaves out what the Claude directory refuses in a plugin's text and Codex finds
+# on its own; the ZIP's manifest adds it for OpenAI: skills, mcpServers, and composerIcon and logo
+# with the plugin's Claude icon as assets/logo.png.
 #
 # Usage: scripts/build-openai-zip.sh [plugin] [ref]
 #   plugin  folder under plugins/ (default: adsgpt)
@@ -40,13 +41,14 @@ for file in "${files[@]}" .claude-plugin/icon.png; do
 done
 git -C "$root" archive --format=zip -o "$out" "$ref:$folder" "${files[@]}"
 
-# The logo and the manifest that points to it replace the plain manifest in the ZIP.
+# The full manifest and the logo replace the plain manifest in the ZIP.
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/.codex-plugin" "$tmp/assets"
 git -C "$root" show "$ref:$folder/.claude-plugin/icon.png" > "$tmp/assets/logo.png"
 git -C "$root" show "$ref:$folder/.codex-plugin/plugin.json" |
-  jq '.interface += {composerIcon: "./assets/logo.png", logo: "./assets/logo.png"}' \
+  jq '. + {skills: "./skills/", mcpServers: "./.mcp.json"}
+    | .interface += {composerIcon: "./assets/logo.png", logo: "./assets/logo.png"}' \
     > "$tmp/.codex-plugin/plugin.json"
 (cd "$tmp" && zip -q "$out" .codex-plugin/plugin.json assets/logo.png)
 

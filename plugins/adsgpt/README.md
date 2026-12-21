@@ -18,43 +18,15 @@ approval before it runs.
 
 ## Install
 
-### Claude Code
-
-```text
-/plugin marketplace add adsgpt-dev/agent-plugins
-/plugin install adsgpt@adsgpt
-```
-
-Then run `/mcp`, choose `plugin:adsgpt:adsgpt` and sign in with your AdsGPT account.
-
-### Claude (web and desktop)
-
-In **Customize > Plugins**, add the marketplace `adsgpt-dev/agent-plugins` and install **AdsGPT**. Then
-connect the AdsGPT server from the plugin's **Connectors** tab and sign in.
-
-### Codex and the ChatGPT desktop app
-
-```bash
-codex plugin marketplace add adsgpt-dev/agent-plugins
-```
-
-Then open `/plugins` in Codex, or the plugins of the ChatGPT desktop app, install **AdsGPT** from
-`adsgpt` and start a new session. Sign in with your AdsGPT account when the client
-asks.
-
-### Grok
-
-Add the marketplace `adsgpt-dev/agent-plugins` and install `adsgpt` from `adsgpt`. Grok
-signs in with your AdsGPT account on first use.
+See [how to install AdsGPT](https://github.com/adsgpt-dev/agent-plugins#install) in each client.
 
 ## What it runs, sends and reads
 
-- **On your machine, nothing.** The package has no scripts, hooks, commands or binaries: only the
-  skills, which are Markdown the model reads, the manifest of each client and the address of the
-  MCP server. The skills bring no instructions from anywhere else.
-- **One remote server,** `https://mcp.adsgpt.dev`, over HTTPS (`.mcp.json`). Your client
-  signs in with OAuth 2.1 and keeps the token; it asks for `ads:read` and, the first time a tool
-  changes something, for `ads:write`.
+- **On your machine, nothing.** The package runs no code: it has only the skills, which are
+  Markdown the model reads, the manifest of each client and the address of the MCP server. The
+  skills bring no instructions from anywhere else.
+- **One remote server,** `https://mcp.adsgpt.dev`, over HTTPS. Your client signs in with OAuth 2.1;
+  it asks for `ads:read` and, the first time a tool changes something, for `ads:write`.
 - **What reaches the server:** the calls your client's model makes to its tools, with their inputs,
   such as an account id, the report and period you ask for, a new campaign with its budget,
   targeting and ads, ad texts, image URLs, YouTube links or a landing page URL. Never your
@@ -97,7 +69,7 @@ The [privacy policy](https://adsgpt.dev/privacy) says what AdsGPT stores and sha
 | `google_ads_update_budget`                  | Changes a campaign's budget.                                                                        | Yes               |
 | `google_ads_update_status`                  | Pauses or enables campaigns, ad groups, asset groups, ads, keywords or extensions.                  | Yes               |
 | `google_ads_update_bid_strategy`            | Changes a campaign's bid strategy and its target.                                                   | Yes               |
-| `google_ads_update_campaign_settings`       | Changes a campaign's name, dates, networks, tracking, conversion goals and other settings.          | Yes               |
+| `google_ads_update_campaign_settings`       | Changes a campaign's name, dates, networks, tracking, conversion goals and other options.           | Yes               |
 | `google_ads_update_ad_group`                | Changes an ad group's name, bid, rotation, tracking or audience.                                    | Yes               |
 | `google_ads_update_ad`                      | Changes a search ad's texts or landing page.                                                        | Yes               |
 | `google_ads_update_asset_group`             | Changes a Performance Max asset group's assets, landing page or audience signal.                    | Yes               |
