@@ -72,7 +72,7 @@ scripts/build-openai-zip.sh adsgpt v1  # another plugin or ref
 ```
 
 It writes `<plugin>-<version>.zip` in the current directory, with the Codex manifest, the MCP server,
-the skills, the assets, the README, the privacy policy and the license.
+the skills, the logo, the README, the privacy policy and the license.
 
 ### MCP Registry
 
