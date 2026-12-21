@@ -1,7 +1,7 @@
 {
   "name": "adsgpt",
   "displayName": "AdsGPT",
-  "version": "1.0.20",
+  "version": "1.0.21",
   "description": "Create, review and optimize ad campaigns on the ad platforms connected to AdsGPT, such as Google Ads: the AdsGPT MCP server and the skills that guide it.",
   "author": {
     "name": "AdsGPT",
@@ -18,7 +18,7 @@
     "campaigns",
     "mcp"
   ],
-  "logo": "assets/logo.png",
+  "logo": "https://raw.githubusercontent.com/adsgpt-dev/agent-plugins/main/.github/assets/adsgpt-icon.png",
   "skills": "skills",
   "mcpServers": "mcp.json"
 }

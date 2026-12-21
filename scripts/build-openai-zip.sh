@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds the ZIP that OpenAI's plugin portal takes for a plugin of this marketplace: the plugin's
 # folder as a committed ref has it (not the working tree), with only what OpenAI reads — the Codex
-# manifest, the MCP server, the skills, the assets, the README, the privacy policy and the license.
+# manifest, the MCP server, the skills, the logo, the README, the privacy policy and the license.
 #
 # Usage: scripts/build-openai-zip.sh [plugin] [ref]
 #   plugin  folder under plugins/ (default: adsgpt)
@@ -14,7 +14,7 @@ plugin="${1:-adsgpt}"
 ref="${2:-main}"
 root="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 folder="plugins/$plugin"
-files=(.codex-plugin .mcp.json skills assets README.md PRIVACY.md LICENSE)
+files=(.codex-plugin .claude-plugin/icon.png .mcp.json skills README.md PRIVACY.md LICENSE)
 
 git -C "$root" rev-parse --verify --quiet "$ref^{commit}" > /dev/null || {
   echo "No such ref: $ref" >&2
