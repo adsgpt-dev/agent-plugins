@@ -39,7 +39,7 @@ More in the [example prompts](https://docs.adsgpt.dev/guides/example-prompts/).
 | --- | --- |
 | **Claude Code** | `/plugin marketplace add adsgpt-dev/agent-plugins`, then `/plugin install adsgpt@adsgpt` |
 | **Claude** (web and desktop) | **Customize > Plugins > Add > Add marketplace**: `adsgpt-dev/agent-plugins` |
-| **ChatGPT** | Install **AdsGPT** from [chatgpt.com/plugins](https://chatgpt.com/plugins) |
+| **ChatGPT** | Install [**AdsGPT**](https://chatgpt.com/plugins/plugin_asdk_app_6ac75f64efb481919bea70342ba67bee) from the plugins of ChatGPT |
 | **Codex** | `codex plugin marketplace add adsgpt-dev/agent-plugins`, then `codex plugin add adsgpt@adsgpt` |
 | **Grok Build** | Reads the plugin from Claude Code, or add the marketplace `adsgpt-dev/agent-plugins` |
 | **Cursor, VS Code, Antigravity, Windsurf and other MCP clients** | Add the MCP server `https://mcp.adsgpt.dev` |
